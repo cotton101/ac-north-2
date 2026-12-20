@@ -101,6 +101,18 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative isolate flex min-h-svh flex-col overflow-hidden">
+        {/* Colour behind the hero, after the reference site's gradient. Painted once as
+            still gradients: the old drifting, blurred shapes made scrolling lag. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(60vw 75vh at 15% 12%, rgb(1 107 226 / 0.55), transparent 70%), radial-gradient(45vw 60vh at 47% 0%, rgb(71 177 251 / 0.3), transparent 70%), radial-gradient(40vw 55vh at 10% 62%, rgb(1 45 110 / 0.8), transparent 70%)",
+          }}
+        >
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-paper" />
+        </div>
         <div className="wrap grid flex-1 items-center gap-10 pb-10 pt-28 md:grid-cols-12 md:pt-32">
           <div className="md:col-span-7">
             <p className="inline-flex items-center gap-2 text-[0.8125rem] font-medium">
@@ -122,9 +134,6 @@ export default function Home() {
               </Link>
               <Link href="/what-we-do" className="btn btn-outline">
                 What we do
-              </Link>
-              <Link href="/how-we-work" className="btn btn-outline">
-                How we work
               </Link>
             </div>
           </div>
@@ -251,6 +260,14 @@ export default function Home() {
 
       {/* Closing section, in place of the reference site's contact form */}
       <section className="relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="close-title">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(50% 60% at 85% 40%, rgb(1 107 226 / 0.4), transparent 70%), radial-gradient(35% 50% at 22% 75%, rgb(1 45 110 / 0.7), transparent 70%)",
+          }}
+        />
         <div className="wrap grid gap-12 md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
             <p className="eyebrow">Next</p>

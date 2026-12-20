@@ -16,7 +16,7 @@ export default function PageHeader({
   const trail = [{ href: "/", label: "Home" }, ...crumbs];
 
   return (
-    <div className="relative overflow-hidden border-b border-rule">
+    <div className="glow relative overflow-hidden border-b border-rule">
       <div className="wrap pb-16 pt-32 md:pb-24 md:pt-44">
         <nav aria-label="Breadcrumb">
           <ol className="eyebrow flex flex-wrap items-center gap-x-2">

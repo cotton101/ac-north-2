@@ -6,13 +6,12 @@
 export type StepKind = "search" | "benchmark" | "profile" | "website" | "citations" | "top3";
 
 const BACKDROPS: Record<StepKind, string> = {
-  // Flat colours: no light or glow.
-  search: "#016be2",
-  benchmark: "#0a3f99",
-  profile: "#0158bb",
-  website: "#014a9e",
-  citations: "#012d6e",
-  top3: "#016be2",
+  search: "radial-gradient(120% 90% at 15% 10%, #47b1fb, #016be2 45%, #012d6e 100%)",
+  benchmark: "radial-gradient(120% 90% at 85% 15%, #2f8cff, #0a3f99 50%, #071a3d 100%)",
+  profile: "radial-gradient(120% 90% at 20% 90%, #7cc6ff, #016be2 45%, #012d6e 100%)",
+  website: "radial-gradient(120% 90% at 80% 85%, #34c3f0, #0158bb 50%, #01204f 100%)",
+  citations: "radial-gradient(120% 90% at 10% 20%, #0a4fb5, #012d6e 55%, #070e1a 100%)",
+  top3: "radial-gradient(120% 90% at 50% 0%, #47b1fb, #016be2 40%, #012d6e 100%)",
 };
 
 const W = "#ffffff";
@@ -168,10 +167,12 @@ const SCENES: Record<StepKind, React.ReactNode> = {
 export default function StepVisual({ kind }: { kind: StepKind }) {
   return (
     <div className="relative flex h-full w-full items-center justify-center overflow-hidden" style={{ background: BACKDROPS[kind] }}>
+      {/* Soft light, like a studio backdrop: a soft-edged gradient rather than a blur filter */}
+      <div aria-hidden="true" className="absolute -left-1/4 -top-1/4 h-3/4 w-3/4 bg-[radial-gradient(closest-side,rgb(255_255_255/0.1),transparent)]" />
       <svg
         viewBox="0 0 600 450"
         aria-hidden="true"
-        className="relative w-[82%] max-w-[640px]"
+        className="relative w-[82%] max-w-[640px] drop-shadow-[0_40px_60px_rgba(1,20,60,0.55)]"
       >
         {SCENES[kind]}
       </svg>

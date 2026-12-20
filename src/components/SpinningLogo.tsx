@@ -8,6 +8,11 @@ import Image from "next/image";
 export default function SpinningLogo({ className = "" }: { className?: string }) {
   return (
     <div className={`relative aspect-square ${className}`}>
+      {/* Light behind the mark: a soft-edged gradient rather than a blur filter */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgb(71_177_251/0.55),rgb(1_107_226/0.25)_45%,transparent)]"
+      />
       <div className="absolute inset-0 [perspective:1400px]">
         <Image
           src="/ac-north-logo-blue.png"

@@ -57,6 +57,8 @@ export default function Header() {
     setPreview(DEFAULT_PREVIEW);
   };
 
+  const previewColour = preview.slug ? SERVICE_COLOURS[preview.slug] : "#016be2";
+
   return (
     <>
       <header
@@ -107,7 +109,14 @@ export default function Header() {
         <div data-scroll-allow className="wrap grid h-full content-start gap-10 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-10 pt-[6.5rem] md:grid-cols-12 md:[align-content:safe_center] md:pt-[5.5rem]">
           {/* Preview panel: changes with the link under the pointer, like the reference menu's pictures */}
           <div className="hidden md:col-span-6 md:block">
-            <div className="card relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden p-10">
+            <div className="relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-2xl p-10">
+              <div
+                aria-hidden="true"
+                className="absolute inset-0"
+                style={{
+                  background: `radial-gradient(90% 90% at 20% 10%, ${previewColour}cc, #012d6e 55%, #070e1a 100%)`,
+                }}
+              />
               <div className="relative">
                 {preview.slug && <ServiceIcon slug={preview.slug} size={64} />}
                 <p className="mt-6 text-3xl font-semibold leading-tight tracking-[-0.01em]">{preview.title}</p>
