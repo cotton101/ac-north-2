@@ -57,36 +57,41 @@ export default function Header() {
     setPreview(DEFAULT_PREVIEW);
   };
 
-  const previewColour = preview.slug ? SERVICE_COLOURS[preview.slug] : "#016be2";
-
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled && !open ? "bg-paper/85 backdrop-blur-md" : "bg-transparent"
+          scrolled && !open ? "bg-paper/95" : "bg-transparent"
         }`}
       >
         <div className="wrap flex h-[4.5rem] items-center justify-between md:h-[5.5rem]">
           <Logo onClick={close} />
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="site-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => (open ? close() : setOpenOn(pathname))}
-            className="relative -mr-2 flex h-11 w-11 items-center justify-center"
-          >
-            <span
-              className={`absolute h-[2px] w-7 rounded bg-ink transition-transform duration-300 ${
-                open ? "rotate-45" : "-translate-y-[4px]"
-              }`}
-            />
-            <span
-              className={`absolute h-[2px] w-7 rounded bg-ink transition-transform duration-300 ${
-                open ? "-rotate-45" : "translate-y-[4px]"
-              }`}
-            />
-          </button>
+          <div className="flex items-center gap-3 sm:gap-5">
+            {pathname !== "/get-a-quote" && (
+              <Link href="/get-a-quote" onClick={close} className="btn px-4 sm:px-6">
+                Get a quote
+              </Link>
+            )}
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              onClick={() => (open ? close() : setOpenOn(pathname))}
+              className="relative -mr-2 flex h-11 w-11 items-center justify-center"
+            >
+              <span
+                className={`absolute h-[2px] w-7 rounded bg-ink transition-transform duration-300 ${
+                  open ? "rotate-45" : "-translate-y-[4px]"
+                }`}
+              />
+              <span
+                className={`absolute h-[2px] w-7 rounded bg-ink transition-transform duration-300 ${
+                  open ? "-rotate-45" : "translate-y-[4px]"
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -102,14 +107,7 @@ export default function Header() {
         <div data-scroll-allow className="wrap grid h-full content-start gap-10 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-10 pt-[6.5rem] md:grid-cols-12 md:[align-content:safe_center] md:pt-[5.5rem]">
           {/* Preview panel: changes with the link under the pointer, like the reference menu's pictures */}
           <div className="hidden md:col-span-6 md:block">
-            <div className="relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-2xl p-10">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 transition-[background] duration-500"
-                style={{
-                  background: `radial-gradient(90% 90% at 20% 10%, ${previewColour}cc, #012d6e 55%, #070e1a 100%)`,
-                }}
-              />
+            <div className="card relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden p-10">
               <div className="relative">
                 {preview.slug && <ServiceIcon slug={preview.slug} size={64} />}
                 <p className="mt-6 text-3xl font-semibold leading-tight tracking-[-0.01em]">{preview.title}</p>

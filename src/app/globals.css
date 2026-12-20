@@ -21,7 +21,6 @@
   --font-weight-semibold: 600;
 
   --animate-spin-y: spin-y 9s linear infinite;
-  --animate-drift: drift 18s ease-in-out infinite alternate;
   --animate-marquee: marquee 40s linear infinite;
   --animate-wheel: wheel 1.8s ease-in-out infinite;
 }
@@ -32,18 +31,6 @@
   }
   to {
     transform: rotateY(360deg);
-  }
-}
-
-@keyframes drift {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(6%, 4%, 0) scale(1.08);
-  }
-  100% {
-    transform: translate3d(-4%, 8%, 0) scale(0.96);
   }
 }
 
@@ -92,6 +79,19 @@ body {
   outline: 2px solid var(--color-sky);
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Phones: nothing moves. No animations, no transitions, no smooth scrolling. */
+@media (width < 48rem) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -191,14 +191,6 @@ body {
   border: 1px solid var(--color-rule);
   border-radius: 1rem;
   background: var(--color-stone);
-}
-
-/* Soft blue light behind page headings. */
-@utility glow {
-  background:
-    radial-gradient(55rem 32rem at 8% -12%, rgb(1 107 226 / 0.38), transparent 70%),
-    radial-gradient(40rem 26rem at 92% 0%, rgb(71 177 251 / 0.14), transparent 70%),
-    var(--color-paper);
 }
 
 h1 {

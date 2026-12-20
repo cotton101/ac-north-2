@@ -14,11 +14,6 @@ const COMPANY = [
 export default function Footer() {
   return (
     <footer className="relative mt-auto overflow-hidden bg-paper text-ink">
-      {/* Coloured light along the bottom edge, as on the reference footer */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(1_107_226/0.45),transparent_75%)]"
-      />
       <div className="wrap relative grid gap-12 pb-14 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-6">
           <Logo size="lg" />
@@ -26,6 +21,9 @@ export default function Footer() {
             Local SEO. We get your business into the top 3 on Google Maps and local search within a
             week, then keep you there every month.
           </p>
+          <Link href="/get-a-quote" className="btn mt-7">
+            Get a quote
+          </Link>
         </div>
 
         <nav aria-label="Services" className="md:col-span-3">
@@ -33,7 +31,7 @@ export default function Footer() {
           <ul className="mt-5 grid gap-2.5 text-[0.9375rem]">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/what-we-do/${s.slug}`} className="inline-flex items-center gap-3 font-medium hover:text-sky">
+                <Link href={`/what-we-do/${s.slug}`} prefetch={false} className="inline-flex items-center gap-3 font-medium hover:text-sky">
                   <ServiceIcon slug={s.slug} size={22} />
                   {s.name}
                 </Link>
@@ -47,7 +45,7 @@ export default function Footer() {
           <ul className="mt-5 grid gap-2.5 text-[0.9375rem]">
             {COMPANY.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="font-medium hover:text-sky">
+                <Link href={l.href} prefetch={false} className="font-medium hover:text-sky">
                   {l.label}
                 </Link>
               </li>

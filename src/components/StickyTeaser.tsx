@@ -21,6 +21,8 @@ export default function StickyTeaser({ items }: { items: TeaserItem[] }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    // The pinned picture only exists on large screens; smaller ones need no tracking.
+    if (!window.matchMedia("(min-width: 64rem)").matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -75,8 +77,8 @@ export default function StickyTeaser({ items }: { items: TeaserItem[] }) {
             <div
               key={item.title}
               aria-hidden={active !== i}
-              className={`absolute inset-0 transition-[opacity,transform] duration-700 ease-out ${
-                active === i ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+              className={`absolute inset-0 transition-[opacity,visibility] duration-500 ease-out ${
+                active === i ? "opacity-100" : "invisible opacity-0"
               }`}
             >
               {item.visual}

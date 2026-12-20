@@ -21,6 +21,23 @@ npm run dev -- -p 3006
 - `src/content/services.ts` — the six service pages (copy lives here)
 - `src/content/faq.ts` — FAQ questions and answers
 - `src/lib/site.ts` — site name, description and `SITE_URL`
+- `src/app/get-a-quote/` — the quote form; `actions.ts` emails each request
+
+## Quote emails
+
+The quote form emails each request through [Resend](https://resend.com). Set these in
+Vercel (Project → Settings → Environment Variables) and, for local testing, in `.env.local`:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | An API key from the Resend dashboard |
+| `QUOTE_TO_EMAIL` | The address quote requests go to |
+| `QUOTE_FROM_EMAIL` | Optional. A sender on a domain verified in Resend, such as `AC North <quotes@acnorth.co.uk>` |
+
+Without `QUOTE_FROM_EMAIL`, Resend's test sender is used, which only delivers to the
+address the Resend account was created with. Until the first two are set, the form
+says quote requests are not switched on yet. Replying to a quote email replies to the
+person who sent it.
 
 FAQ card photos are from Unsplash (free for commercial use) and are served from
 images.unsplash.com.

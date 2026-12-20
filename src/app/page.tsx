@@ -101,14 +101,6 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative isolate flex min-h-svh flex-col overflow-hidden">
-        {/* Drifting colour behind the hero, after the reference site's gradient */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-[15%] -top-[25%] h-[75vh] w-[60vw] animate-drift rounded-full bg-blue/55 blur-[120px]" />
-          <div className="absolute left-[25%] -top-[30%] h-[60vh] w-[45vw] animate-drift rounded-full bg-sky/30 blur-[120px] [animation-delay:-6s]" />
-          <div className="absolute -left-[10%] top-[35%] h-[55vh] w-[40vw] animate-drift rounded-full bg-navy/80 blur-[120px] [animation-delay:-12s]" />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-paper" />
-        </div>
-
         <div className="wrap grid flex-1 items-center gap-10 pb-10 pt-28 md:grid-cols-12 md:pt-32">
           <div className="md:col-span-7">
             <p className="inline-flex items-center gap-2 text-[0.8125rem] font-medium">
@@ -125,7 +117,10 @@ export default function Home() {
               search terms within a week. After that, we keep you there with ongoing monthly work.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/what-we-do" className="btn">
+              <Link href="/get-a-quote" className="btn">
+                Get a quote
+              </Link>
+              <Link href="/what-we-do" className="btn btn-outline">
                 What we do
               </Link>
               <Link href="/how-we-work" className="btn btn-outline">
@@ -161,9 +156,14 @@ export default function Home() {
                 businesses on your Google Business Profile, your website and your listings on other
                 sites. We work on all three.
               </p>
-              <Link href="/what-we-do" className="btn mt-8">
-                What we do
-              </Link>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/get-a-quote" className="btn">
+                  Get a quote
+                </Link>
+                <Link href="/what-we-do" className="btn btn-outline">
+                  What we do
+                </Link>
+              </div>
             </div>
           </div>
           <div className="md:col-span-7 md:pl-6">
@@ -177,13 +177,16 @@ export default function Home() {
         <p id="platforms-title" className="text-center text-[0.75rem] font-semibold uppercase tracking-[0.14em]">
           Where we get your business seen
         </p>
-        <div className="relative mt-8 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-          <ul className="flex w-max animate-marquee gap-16 pr-16">
+        {/* Phones get a still, wrapped list; larger screens get the scrolling band. */}
+        <div className="relative mt-8 md:[mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 px-5 md:w-max md:flex-nowrap md:animate-marquee md:justify-start md:gap-16 md:pl-0 md:pr-16">
             {[...PLATFORMS, ...PLATFORMS].map((p, i) => (
               <li
                 key={i}
                 aria-hidden={i >= PLATFORMS.length}
-                className="whitespace-nowrap text-2xl font-semibold tracking-[-0.01em] text-[#5b6b82] sm:text-3xl"
+                className={`whitespace-nowrap text-xl font-semibold tracking-[-0.01em] text-[#5b6b82] sm:text-3xl ${
+                  i >= PLATFORMS.length ? "hidden md:block" : ""
+                }`}
               >
                 {p}
               </li>
@@ -248,10 +251,6 @@ export default function Home() {
 
       {/* Closing section, in place of the reference site's contact form */}
       <section className="relative isolate overflow-hidden py-24 md:py-32" aria-labelledby="close-title">
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <div className="absolute -right-[10%] top-[10%] h-[60%] w-[50%] rounded-full bg-blue/40 blur-[120px]" />
-          <div className="absolute left-[5%] bottom-0 h-[50%] w-[35%] rounded-full bg-navy/70 blur-[120px]" />
-        </div>
         <div className="wrap grid gap-12 md:grid-cols-12 md:items-center">
           <div className="md:col-span-6">
             <p className="eyebrow">Next</p>
@@ -261,6 +260,9 @@ export default function Home() {
             <p className="mt-5 max-w-md leading-relaxed text-muted">
               Then kept there every month, with an update every Friday and a ranking map every month.
             </p>
+            <Link href="/get-a-quote" className="btn mt-8">
+              Get a quote
+            </Link>
           </div>
           <ul className="grid gap-3 md:col-span-6">
             {[
@@ -271,7 +273,7 @@ export default function Home() {
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="card group flex items-center justify-between gap-6 bg-stone/70 p-6 backdrop-blur hover:border-blue"
+                  className="card group flex items-center justify-between gap-6 p-6 hover:border-blue"
                 >
                   <span>
                     <span className="block text-lg font-semibold">{l.label}</span>
